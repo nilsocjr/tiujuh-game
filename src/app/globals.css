@@ -282,14 +282,14 @@ dialog.pixel-dialog::backdrop {
     transform: translate3d(-290px, 20px, 0) rotate(-2deg);
     opacity: 0;
   }
-  2% {
+  1% {
     opacity: 1;
   }
-  26% {
+  11% {
     transform: translate3d(calc(100vw + 60px), -12px, 0) rotate(-2deg);
     opacity: 1;
   }
-  27%,
+  12%,
   100% {
     transform: translate3d(calc(100vw + 60px), -12px, 0) rotate(-2deg);
     opacity: 0;
@@ -322,7 +322,7 @@ dialog.pixel-dialog::backdrop {
 
 @media (prefers-reduced-motion: no-preference) {
   .quantum-flyby-track {
-    animation: quantum-flyby 20s linear 2s infinite;
+    animation: quantum-flyby 55s linear 8s infinite;
   }
 
   .quantum-bob {
