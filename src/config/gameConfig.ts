@@ -33,9 +33,8 @@ export const VO_CLEUSA_SECRET_PHRASE = 'meus netos mimados'
 
 /**
  * Número do WhatsApp do Tiu Juh (formato internacional sem + ou espaços: 55 + DDD + número).
- * PLACEHOLDER: substitua pelo seu número real antes de subir para a Vercel!
  */
-export const TIU_JUH_WHATSAPP = '5541999999999'
+export const TIU_JUH_WHATSAPP = '5541995934113'
 
 export interface NpcProfile {
   id: 'tiujuh' | 'tiafabe'

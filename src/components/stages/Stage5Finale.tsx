@@ -1,6 +1,12 @@
 'use client'
 
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from 'react'
 import Image from 'next/image'
 import confetti from 'canvas-confetti'
 import { TIU_JUH_PROFILE, TIU_JUH_WHATSAPP } from '@/config/gameConfig'
@@ -24,6 +30,31 @@ interface Stage5FinaleProps {
 }
 
 const DIALOGUE_TEXT = 'Se aqui chegaste, teu presente ganhaste!'
+
+type ClientPlatform = 'android' | 'android-webview' | 'ios' | 'desktop'
+
+function subscribeNoop(): () => void {
+  return () => {}
+}
+
+function getServerPlatform(): ClientPlatform {
+  return 'desktop'
+}
+
+function getClientPlatform(): ClientPlatform {
+  if (typeof navigator === 'undefined') return 'desktop'
+  const ua = navigator.userAgent || ''
+  if (/android/i.test(ua)) {
+    return /; wv\)/i.test(ua) ? 'android-webview' : 'android'
+  }
+  if (
+    /iPad|iPhone|iPod/i.test(ua) ||
+    (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)
+  ) {
+    return 'ios'
+  }
+  return 'desktop'
+}
 
 function PixelChestClosedSvg() {
   return (
@@ -178,11 +209,25 @@ export function Stage5Finale({ player, onBackToMap }: Stage5FinaleProps) {
     setShowReceipt(true)
   }
 
+  const platform = useSyncExternalStore(
+    subscribeNoop,
+    getClientPlatform,
+    getServerPlatform
+  )
   const finalPixKey = progress.pixKey.trim() || pixInput.trim()
+  const cleanWhatsappPhone = TIU_JUH_WHATSAPP.replace(/\D/g, '')
   const whatsappText = encodeURIComponent(
     `Fala Tiu Juh! Zerei a Caça ao Tesouro de Natal! 🎄🏆 Minha chave Pix é: ${finalPixKey} 😂`
   )
-  const whatsappUrl = `https://wa.me/${TIU_JUH_WHATSAPP}?text=${whatsappText}`
+  const whatsappWebUrl = `https://wa.me/${cleanWhatsappPhone}?text=${whatsappText}`
+  const whatsappNativeUrl = `whatsapp://send?phone=${cleanWhatsappPhone}&text=${whatsappText}`
+  const whatsappAndroidIntentUrl = `intent://send?phone=${cleanWhatsappPhone}&text=${whatsappText}#Intent;scheme=whatsapp;S.browser_fallback_url=${encodeURIComponent(whatsappWebUrl)};end`
+  const whatsappHref =
+    platform === 'android'
+      ? whatsappAndroidIntentUrl
+      : platform === 'ios' || platform === 'android-webview'
+        ? whatsappNativeUrl
+        : whatsappWebUrl
 
   return (
     <div className="space-y-5">
@@ -469,9 +514,9 @@ export function Stage5Finale({ player, onBackToMap }: Stage5FinaleProps) {
           </div>
 
           <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={whatsappHref}
+            target={platform === 'desktop' ? '_blank' : undefined}
+            rel={platform === 'desktop' ? 'noopener noreferrer' : undefined}
             onClick={() => playClick()}
             className="pixel-btn pixel-btn-green w-full text-[11px]"
           >
