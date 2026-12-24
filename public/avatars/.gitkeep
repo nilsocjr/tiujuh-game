@@ -1,0 +1,12 @@
+# Coloque aqui os avatares em pixel art gerados (proporção 1:1 PNG):
+# - biel.png
+# - gaby.png
+# - kalleo.png
+# - aimi.png
+# - tiafabe.png
+# - tiujuh.png
+# - vocleusa.png
+# - vonilso.png
+#
+# Enquanto esses arquivos não existirem, o app exibe automaticamente
+# avatares pixel art em SVG como fallback!

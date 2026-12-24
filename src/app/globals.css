@@ -1,0 +1,353 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-pixel: var(--font-pixel-title), 'Courier New', monospace;
+  --font-retro: var(--font-pixel-body), 'Courier New', monospace;
+  --color-christmas-night: #0c192c;
+  --color-christmas-pine: #14532d;
+  --color-christmas-red: #dc2626;
+  --color-christmas-gold: #f59e0b;
+  --color-christmas-snow: #fff8e7;
+}
+
+:root {
+  color-scheme: dark;
+  --rpg-bg: #0c192c;
+  --rpg-panel: #152642;
+  --rpg-panel-dark: #0f1d33;
+  --rpg-gold: #f59e0b;
+  --rpg-gold-light: #fde68a;
+  --rpg-cream: #fff8e7;
+}
+
+body {
+  background-color: var(--rpg-bg);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(220, 38, 38, 0.14), transparent 36%),
+    radial-gradient(circle at 80% 15%, rgba(22, 163, 74, 0.16), transparent 38%),
+    radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.12), transparent 40%);
+  background-attachment: fixed;
+  color: var(--rpg-cream);
+}
+
+/* ── Focus visible global nítido estilo RPG ── */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid #fde047;
+  outline-offset: 2px;
+}
+
+/* ── Acessibilidade: ocultar input preservando árvore semântica ── */
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* ── Utilitários Pixel Art 16-bit ── */
+.pixel-rendering {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-panel {
+  background-color: var(--rpg-panel);
+  border: 4px solid #fff8e7;
+  box-shadow:
+    0 0 0 4px #091221,
+    0 8px 0 4px #060c17,
+    inset 0 0 0 3px #28416b;
+}
+
+.pixel-panel-dark {
+  background-color: var(--rpg-panel-dark);
+  border: 4px solid #94a3b8;
+  box-shadow:
+    0 0 0 4px #091221,
+    inset 0 0 0 2px #1e3354;
+}
+
+.pixel-panel-gold {
+  background-color: #23190f;
+  border: 4px solid #fbbf24;
+  box-shadow:
+    0 0 0 4px #091221,
+    0 8px 0 4px #060c17,
+    inset 0 0 0 3px #92400e;
+}
+
+.pixel-panel-festive {
+  background-color: #2c1018;
+  border: 4px solid #f87171;
+  box-shadow:
+    0 0 0 4px #091221,
+    0 8px 0 4px #060c17,
+    inset 0 0 0 3px #7f1d1d;
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: 3px solid #fff8e7;
+  box-shadow:
+    0 4px 0 #091221,
+    inset 0 -3px 0 rgba(0, 0, 0, 0.32),
+    inset 0 3px 0 rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #091221,
+    inset 0 -1px 0 rgba(0, 0, 0, 0.32);
+}
+
+.pixel-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pixel-btn-gold {
+  background-color: #d97706;
+  color: #fff8e7;
+}
+
+.pixel-btn-green {
+  background-color: #16a34a;
+  color: #fff8e7;
+}
+
+.pixel-btn-red {
+  background-color: #dc2626;
+  color: #fff8e7;
+}
+
+.pixel-btn-slate {
+  background-color: #334155;
+  color: #f8fafc;
+}
+
+.pixel-input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-retro);
+  font-size: 1.5rem; /* 24px: evita zoom automático no iOS Safari */
+  line-height: 1.25;
+  background-color: #091221;
+  color: #fff8e7;
+  border: 3px solid #94a3b8;
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.55);
+}
+
+.pixel-input::placeholder {
+  color: #64748b;
+}
+
+.pixel-input:focus {
+  border-color: #fbbf24;
+}
+
+.pixel-input[aria-invalid='true'] {
+  border-color: #f87171;
+}
+
+/* ── Native <dialog> scroll containment ── */
+dialog.pixel-dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  max-width: min(92vw, 440px);
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--rpg-cream);
+}
+
+dialog.pixel-dialog::backdrop {
+  background-color: rgba(4, 10, 20, 0.82);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ── Animações (opt-in com prefers-reduced-motion: no-preference) ── */
+@keyframes snowfall-drift {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  92% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(24px, 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.snow-flake {
+  position: absolute;
+  top: -12vh;
+  background-color: #f8fafc;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .snow-flake {
+    animation-name: snowfall-drift;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes pixel-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-pixel-bounce {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-pixel-bounce {
+    animation: pixel-bounce 1.2s steps(3, end) infinite;
+  }
+}
+
+@keyframes chest-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-chest-pulse {
+    animation: chest-pulse 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes heart-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-heart-float {
+    animation: heart-float 1.6s ease-in-out infinite;
+  }
+}
+
+/* ── Santana Quantum voador puxado por renas ── */
+@keyframes quantum-flyby {
+  0% {
+    transform: translate3d(-290px, 20px, 0) rotate(-2deg);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  26% {
+    transform: translate3d(calc(100vw + 60px), -12px, 0) rotate(-2deg);
+    opacity: 1;
+  }
+  27%,
+  100% {
+    transform: translate3d(calc(100vw + 60px), -12px, 0) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+@keyframes quantum-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes reindeer-leg-swap {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.quantum-flyby-track {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quantum-flyby-track {
+    animation: quantum-flyby 20s linear 2s infinite;
+  }
+
+  .quantum-bob {
+    animation: quantum-bob 0.7s ease-in-out infinite;
+  }
+
+  .reindeer-legs {
+    animation: reindeer-leg-swap 0.28s steps(2, end) infinite;
+  }
+}
+
+/* ── Impressão limpa dos QR Codes (/qrcodes) ── */
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+
+  .pixel-panel,
+  .pixel-panel-dark,
+  .pixel-panel-gold {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    box-shadow: none !important;
+  }
+}
